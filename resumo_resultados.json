@@ -1,0 +1,59 @@
+{
+  "ra": 1012613085,
+  "seq": 1012613085,
+  "config_base_decimal": 221,
+  "config_base_hex": "0xDD",
+  "config_compliance_decimal": 13,
+  "config_compliance_hex": "0x0D",
+  "linhas_contas": 120,
+  "linhas_dispositivos": 95,
+  "linhas_transacoes": 1500,
+  "dispositivos_integros": 3,
+  "dispositivos_violados": 92,
+  "dispositivos_compartilhados_qtd": 95,
+  "transacoes_join_estrito": 1455,
+  "transacoes_join_preservador": 1500,
+  "transacoes_irregulares": 45,
+  "contas_fantasma": [
+    "CTA_8801",
+    "CTA_8802",
+    "CTA_8803",
+    "CTA_8804",
+    "CTA_8805",
+    "CTA_8806"
+  ],
+  "montante_irregular": 41997.98,
+  "KA": 120,
+  "KB": 106,
+  "KA_menos_KB": 20,
+  "KB_menos_KA": 6,
+  "simetrica": 26,
+  "perfis_teoricos": 96,
+  "perfis_observados": 77,
+  "lacunas_amostrais": 19,
+  "perfil_maior_prob_alerta": "Madrugada | PJ_MEI",
+  "prob_maior_alerta": 0.59375,
+  "loops": [
+    "CTA_1004",
+    "CTA_1005"
+  ],
+  "pares_reciprocos": [
+    [
+      "CTA_1000",
+      "CTA_1001"
+    ],
+    [
+      "CTA_1002",
+      "CTA_1003"
+    ]
+  ],
+  "ciclos_triangulacao": [
+    [
+      "CTA_1006",
+      "CTA_1007",
+      "CTA_1008"
+    ]
+  ],
+  "fechamento_tc": 1,
+  "nota_metodologica": "O guia não define fórmula para codd_retro_idx nem especifica fórmula adicional para fechamento_tc. codd_retro_idx permanece não calculado; fechamento_tc usa a definição literal de ciclo simples de comprimento 3."
+}

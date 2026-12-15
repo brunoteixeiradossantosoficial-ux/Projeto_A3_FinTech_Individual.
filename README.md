@@ -1,0 +1,1 @@
+# Projeto_A3_FinTech_Individual.

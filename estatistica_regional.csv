@@ -1,5 +1,0 @@
-regiao,contagem,media,mediana,desvio_padrao,maximo,distorcao_abs_media_mediana,codd_retro_idx,status_codd
-Centro-Oeste,203,7765.262068965517,514.77,27857.043498122755,169109.95,7250.492068965517,,Pendente: fórmula não fornecida no guia (requisito 3.3)
-Nordeste,499,9280.83260521042,496.0,32145.79945711213,179876.02,8784.83260521042,,Pendente: fórmula não fornecida no guia (requisito 3.3)
-Sudeste,518,7829.17971042471,474.70500000000004,30020.524376331028,179729.88,7354.47471042471,,Pendente: fórmula não fornecida no guia (requisito 3.3)
-Sul,235,6473.887106382978,539.01,21971.348868900306,165958.43,5934.877106382978,,Pendente: fórmula não fornecida no guia (requisito 3.3)

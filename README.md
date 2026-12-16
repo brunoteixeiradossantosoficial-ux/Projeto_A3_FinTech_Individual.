@@ -1,38 +1,69 @@
-# Projeto A3 — FinTech Analytics (individual)
+# Projeto A3 — FinTech Analytics
 
-**Aluno:** RA 1012613085  
-**Semente (Seq):** 1012613085  
-**Stack:** Python 3, Pandas, NumPy, Matplotlib e NetworkX.
+**Matemática Computacional Aplicada | UniFG | 2026.2**  
+**Projeto individual — RA e semente (Seq): 1012613085**
 
-## Estrutura
-- `dados/`: os três CSVs originais recebidos do professor, sem alterações.
-- `src/gerador_oficial.py`: cópia do gerador fornecido pelo professor.
-- `src/analise_fintech.py`: pipeline completo das quatro etapas.
-- `notebooks/projeto_a3_fintech.ipynb`: notebook para execução e validação ao vivo.
-- `resultados/`: tabelas CSV e resumo JSON gerados pelo pipeline.
-- `graficos/`: visualizações da auditoria e do dígrafo.
-- `RELATORIO_A3_FinTech_Individual.docx`: relatório técnico.
+Pipeline em Python e Pandas para auditoria antifraude: telemetria lógica, integridade cadastral, combinatória, probabilidade, estatística e grafos direcionados. Referência: *Guia do Projeto A3 — FinTech Analytics*, professor Ciro Chaves, requisitos 1.1 a 4.3 (pp. 2–4).
 
-## Como executar
-No terminal, a partir desta pasta:
+## Estrutura do repositório
+
+| Caminho | Conteúdo |
+|---|---|
+| `dados/` | Três CSVs originais do professor, sem modificações |
+| `src/gerador_oficial.py` | Gerador original |
+| `src/analise_fintech.py` | Pipeline completo, dividido em etapas |
+| [`notebooks/projeto_a3_fintech.ipynb`](notebooks/projeto_a3_fintech.ipynb) | Notebook com código, resultados e gráficos |
+| `resultados/` | Tabelas CSV e resumo JSON recalculáveis |
+| `graficos/` | Gráficos de auditoria, probabilidade e dígrafo |
+| [Relatório técnico](RELATORIO_A3_FinTech_Individual_RA1012613085.md) | Resultados, metodologia e limitações |
+
+## Executar
+
+No terminal, na raiz do repositório:
 
 ```bash
 python -m pip install -r requirements.txt
 python src/analise_fintech.py
 ```
 
-Ou abra `notebooks/projeto_a3_fintech.ipynb` no Jupyter/Google Colab e execute as células em ordem. O notebook desta entrega já foi executado e contém as saídas registradas. A execução e validação desta versão foram feitas em ambiente Jupyter local; não foi necessário acessar a conta Google do aluno.
+Para executar pelo notebook no computador:
 
-## Semente e reprodução
-O RA 1012613085 não aparece no mapa oficial de RAs individuais do gerador. A função oficial, portanto, soma o RA informado diretamente, resultando em `Seq = 1012613085`. O gerador foi executado em memória com essa semente e os três DataFrames gerados foram comparados com os CSVs entregues: os três pares são idênticos (`DataFrame.equals == True`). Constantes: `CONFIG_BASE = 0xDD` e `CONFIG_COMPLIANCE = 0x0D`.
+```bash
+python -m jupyter notebook
+```
 
-## Observações metodológicas importantes
-1. O CSV cadastral não possui coluna `status`/`ativo`. Por isso, o join estrito considera homologada a conta cuja chave `id_conta` existe no cadastro. Não foi inventado um status ativo.
-2. O CSV de dispositivos contém uma linha por `id_device`, então não demonstra sozinho múltiplas contas por aparelho. O cruzamento com `id_device` e `id_conta_origem` das transações permite mapear quais contas de origem usaram cada aparelho.
-3. O guia pede `limite_diario`, mas o CSV real fornece `limite_operacional`; este campo foi usado, sem renomear ou alterar os dados originais.
-4. O guia solicita `codd_retro_idx`, mas não apresenta a fórmula. O relatório mostra os valores de média, mediana, desvio, máximo e `|média-mediana|`, deixando `codd_retro_idx` sem cálculo até que o professor forneça a definição. Não foi criada fórmula fictícia.
-5. O fechamento `fechamento_tc` é operacionalizado literalmente como existência de ciclo direcionado simples de comprimento 3, `A→B→C→A`, com três vértices distintos.
-6. Os nomes de colunas e categorias foram mantidos conforme os CSVs reais, mesmo quando diferem da descrição genérica do guia.
+Abra `notebooks/projeto_a3_fintech.ipynb`, selecione o kernel Python 3 e use **Run All**. O notebook encontra automaticamente a pasta dos dados, valida a semente e recalcula as tabelas e os gráficos. Não é necessário Google Colab.
 
-## Entrega e defesa
-O projeto contém o código e o notebook para validação. O envio ao GitHub deve ser feito pelo aluno em sua própria conta/repositório. O relatório inclui uma proposta de fala curta para a defesa individual.
+## Resultados confirmados
+
+| Métrica | Resultado |
+|---|---:|
+| CONFIG_BASE | 0xDD (221) |
+| CONFIG_COMPLIANCE | 0x0D (13) |
+| Contas / dispositivos / transações | 120 / 95 / 1.500 |
+| Registros íntegros / violados | 3 / 92 |
+| Dispositivos com vínculo de autenticação múltiplo no CSV | 0 |
+| Aparelhos utilizados por múltiplos remetentes nas transações | 95 |
+| Inner join / left join | 1.455 / 1.500 |
+| Contas fantasma nas transações | 6 |
+| Operações irregulares | 45 |
+| Montante irregular | R$ 41.997,98 |
+| Diferença simétrica | 26 |
+| Perfis possíveis / observados / lacunas | 96 / 77 / 19 |
+| Maior probabilidade de alerta (Madrugada, PJ_MEI) | 59,375% (38/64) |
+| Região de maior diferença média-mediana | Nordeste |
+| Auto-transferências / pares recíprocos / ciclos de 3 vértices | 2 / 2 / 1 |
+| fechamento_tc | 1 |
+
+## Compatibilidade com os dados reais
+
+- A semente individual é o próprio RA. Os três CSVs foram comparados com os DataFrames do gerador para essa semente: todos coincidem. O resumo JSON registra hashes SHA-256.
+- O CSV de dispositivos chama-se `dispositivos_autenticados.csv` e usa `id_device` em vez de `id_dispositivo`. Não existe histórico de sessões; a análise separa o vínculo registrado, os remetentes por aparelho nas transações e a união dos vínculos. Não se comprova titularidade distinta.
+- O cadastro não traz definição de atividade para `status_conta_hex`. Para os joins, homologação significa presença no cadastro. Não se atribui significado aos bits desse campo sem regra oficial.
+- O limite real chama-se `limite_operacional`; o alerta é `alerta_fraude`. O universo combinatório usa 4 tipos de conta, 4 regiões, 3 faixas horárias e 2 valores booleanos.
+- A fórmula do índice `codd_retro_idx` (requisito 3.3) **não consta do guia**. O valor permanece nulo, com status de pendência explícito. Solicitar ao docente; não foi usada fórmula fictícia.
+- `fechamento_tc` representa existência do ciclo simples de 3 vértices indicado no requisito 4.2. A validação algorítmica usa o traço da matriz sem diagonal elevada ao cubo; não se atribui fórmula adicional ao termo Tarjan-Codd.
+- São indícios em dados simulados, não provas isoladas de fraude. A comparação definitiva com o gabarito depende da avaliação do professor.
+
+## Grafo do núcleo
+![Grafo direcionado](graficos/grafo_direcionado.png)
